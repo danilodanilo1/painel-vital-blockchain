@@ -24,8 +24,8 @@ import Brightness4Icon from "@mui/icons-material/Brightness4";
 import Brightness7Icon from "@mui/icons-material/Brightness7";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
-
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 function App() {
   const [chain, setChain] = useState("ethereum");
   const [stats, setStats] = useState({

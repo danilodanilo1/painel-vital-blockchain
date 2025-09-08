@@ -111,47 +111,56 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Container maxWidth="sm">
+        {/* // AJUSTE 1: Container principal agora organiza o layout verticalmente */}
         <Box
           sx={{
-            my: 4,
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
+            justifyContent: "center", // Centraliza o bloco de conteúdo
             alignItems: "center",
             minHeight: "100vh",
-            position: "relative",
-            margin: "0",
+            py: 4, // Adiciona padding vertical para dar espaço em telas pequenas
           }}
         >
-          <Box sx={{ position: "absolute", top: 16, right: 16 }}>
-            <Tooltip
-              title={
-                mode === "dark"
-                  ? "Mudar para modo claro"
-                  : "Mudar para modo escuro"
-              }
-            >
-              <IconButton onClick={toggleColorMode} color="inherit">
-                {mode === "dark" ? "Light mode: " : "Dark mode: "}
-                {mode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
-              </IconButton>
-            </Tooltip>
-          </Box>
-
-          <Typography
-            variant="h3"
-            component="h1"
-            gutterBottom
+          {/* // AJUSTE 2: O cabeçalho agora é um item flexível, junto com o conteúdo e o rodapé */}
+          <Box
             sx={{
-              color: "primary.main",
-              textAlign: "center",
-              marginTop: "-5rem",
+              width: "100%",
+              display: "flex",
+              justifyContent: "space-between", // Empurra o título para a esquerda e o botão para a direita
+              alignItems: "center",
+              flexDirection: "column",
+              mb: 2, // Margem inferior
             }}
           >
-            Painel Vital da Blockchain
-          </Typography>
+            <Typography
+              variant="h4" // Ajustado para h4 para melhor adaptação
+              component="h1"
+              sx={{
+                color: "primary.main",
+                fontWeight: "bold",
+                fontSize: { xs: "1.5rem", sm: "2.125rem" }, // Tamanho de fonte responsivo
+              }}
+              className="jjj"
+            >
+              Painel Vital da Blockchain
+            </Typography>
+          </Box>
 
-          <FormControl sx={{ my: 2, minWidth: 200 }}>
+          <Tooltip
+            title={
+              mode === "dark"
+                ? "Mudar para modo claro"
+                : "Mudar para modo escuro"
+            }
+          >
+            <IconButton onClick={toggleColorMode} color="inherit">
+              {/* // AJUSTE 3: Removido o texto "Light mode:", deixando apenas o ícone */}
+              {mode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+            </IconButton>
+          </Tooltip>
+
+          <FormControl sx={{ my: 2, minWidth: 220, alignSelf: "center" }}>
             <InputLabel>Rede</InputLabel>
             <Select value={chain} label="Rede" onChange={handleChainChange}>
               <MenuItem value="ethereum">Ethereum</MenuItem>
@@ -159,7 +168,10 @@ function App() {
             </Select>
           </FormControl>
 
-          <Box sx={{ mt: 2, width: "100%" }}>
+          {/* Conteúdo Principal */}
+          <Box sx={{ mt: 2, width: "100%", flexGrow: 1 }}>
+            {" "}
+            {/* flexGrow faz esta caixa ocupar o espaço vertical disponível */}
             {error && (
               <Alert severity="error">
                 <AlertTitle>Erro</AlertTitle>
@@ -171,7 +183,7 @@ function App() {
                 <CircularProgress />
               </Box>
             ) : (
-              <Stack spacing={3}>
+              <Stack spacing={1}>
                 <StatCard title="Bloco Atual" isFlashing={isFlashing}>
                   <Typography variant="h4" sx={{ color: "success.main" }}>
                     #
@@ -193,6 +205,7 @@ function App() {
                   </Typography>
                 </StatCard>
                 <StatCard title="Taxa de Gás (Gwei)" isFlashing={isFlashing}>
+                  {/* // AJUSTE 4: Reduzido o 'spacing' para melhor encaixe em telas pequenas */}
                   <Grid container spacing={6} sx={{ justifyContent: "center" }}>
                     <Grid item xs={4} sx={{ textAlign: "center" }}>
                       <Typography variant="h6" sx={{ color: "error.main" }}>
@@ -218,14 +231,8 @@ function App() {
             )}
           </Box>
 
-          {/* --- RODAPÉ --- */}
-          <Box
-            sx={{
-              position: "absolute",
-              bottom: 16,
-              textAlign: "center",
-            }}
-          >
+          {/* // AJUSTE 5: Rodapé agora faz parte do fluxo normal da página */}
+          <Box sx={{ pt: 4, textAlign: "center" }}>
             <Typography variant="body2" color="text.secondary">
               Desenvolvido por Danilo Nascimento
             </Typography>

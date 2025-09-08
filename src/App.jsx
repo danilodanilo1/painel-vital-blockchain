@@ -24,6 +24,8 @@ import Brightness4Icon from "@mui/icons-material/Brightness4";
 import Brightness7Icon from "@mui/icons-material/Brightness7";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function App() {
   const [chain, setChain] = useState("ethereum");
   const [stats, setStats] = useState({
@@ -66,7 +68,7 @@ function App() {
 
   useEffect(() => {
     const updateData = async () => {
-      const API_URL = `http://localhost:3000/api/stats/${chain}`;
+      const API_URL = `${API_BASE_URL}/api/stats/${chain}`;
       try {
         const response = await fetch(API_URL);
         if (!response.ok) return;

@@ -45,7 +45,7 @@ function App() {
   useEffect(() => {
     const fetchInitialData = async () => {
       setLoading(true);
-      const API_URL = `http://localhost:3000/api/stats/${chain}`;
+      const API_URL = `${API_BASE_URL}/api/stats/${chain}`;
       try {
         const response = await fetch(API_URL);
         if (!response.ok)

@@ -14,7 +14,10 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^7.3.2",
     "@mui/material": "^7.3.2",
+    "@web3modal/ethers5": "^5.1.11",
+    "@web3modal/react": "^2.7.1",
     "dotenv": "^17.2.2",
+    "ethers5": "npm:ethers@^5.8.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
